@@ -157,6 +157,8 @@ textarea{resize:vertical;display:block}
 form .btn{width:100%}
 .hint{margin-top:12px;color:var(--muted)}
 .status{font-weight:500}
+#gdhn-booking{scroll-margin-top:calc(var(--head) + 16px)}
+#gdhn-booking:has(+ .appt-fallback[hidden]){margin-top:32px}
 .info>div{padding:20px 0;border-top:1px solid var(--line)}
 .info dt,.places dt{color:var(--petrol);font-weight:500}
 .info dd,.places dd{overflow-wrap:anywhere}
@@ -466,8 +468,13 @@ dialog::backdrop{background:rgb(10 35 43/.72)}
     <div>
       <p class="label">Get in Touch</p>
       <h2>Book an appointment</h2>
-      <p class="lead">Fill in the form and our team will confirm within 24 hours. For emergencies, please call or WhatsApp directly.</p>
-      <form id="apptForm" novalidate>
+      <!-- Online booking, shared by every hospital in the network. The form is
+           drawn here by booking.js (kept in the nch-hub repository) and takes
+           the place of the WhatsApp form below. If online booking is closed or
+           cannot be reached, the WhatsApp form stays. -->
+      <div id="gdhn-booking" data-campus="NCH" data-accent="#1c6075" data-fallback=".appt-fallback"></div>
+      <p class="lead appt-fallback">Fill in the form and our team will confirm within 24 hours. For emergencies, please call or WhatsApp directly.</p>
+      <form id="apptForm" class="appt-fallback" novalidate>
         <div><label for="apptName">Full Name</label><input type="text" id="apptName" autocomplete="name" placeholder="Your name" aria-describedby="e1" required><p class="err" id="e1"></p></div>
         <div><label for="apptPhone">Phone Number</label><input type="tel" id="apptPhone" autocomplete="tel" placeholder="+91 XXXXX XXXXX" aria-describedby="e2" required><p class="err" id="e2"></p></div>
         <div class="wide"><label for="apptDept">Department</label>
@@ -485,7 +492,7 @@ dialog::backdrop{background:rgb(10 35 43/.72)}
             <option>Laboratory / Radiology</option>
           </select><p class="err" id="e3"></p></div>
         <div><label for="apptDate">Preferred Date</label><input type="date" id="apptDate"></div>
-        <div><label for="apptTime">Preferred Time</label><select id="apptTime"><option>Morning (8:30 AM – 1 PM)</option><option>Evening (4 PM – 7 PM)</option></select></div>
+        <div><label for="apptTime">Preferred Time</label><select id="apptTime"><option>Morning (8:30 AM – 1 PM)</option><option>Evening (4 PM – 6 PM)</option></select></div>
         <div class="wide"><label for="apptReason">Reason for visit (optional)</label><textarea id="apptReason" rows="3" placeholder="Briefly describe your concern..."></textarea></div>
         <div class="wide"><button class="btn solid" type="submit">Send via WhatsApp</button>
         <p class="hint">This will open WhatsApp with your details pre-filled. Just tap Send.</p>
@@ -493,7 +500,7 @@ dialog::backdrop{background:rgb(10 35 43/.72)}
       </form>
     </div>
     <dl class="info">
-      <div><dt>OPD Hours</dt><dd>Monday – Saturday: 8:30 AM – 1:00 PM<br>Monday – Saturday: 4:00 PM – 7:00 PM<br>Emergency: 24 hours · 7 days</dd></div>
+      <div><dt>OPD Hours</dt><dd>Monday – Saturday: 8:30 AM – 1:00 PM<br>Monday – Saturday: 4:00 PM – 6:00 PM<br>Emergency: 24 hours · 7 days</dd></div>
       <div><dt>Phone &amp; WhatsApp</dt><dd>Landline: 08814 274529<br>WhatsApp: +91 82972 74529<br><a href="https://wa.me/918297274529" target="_blank" rel="noopener">WhatsApp: +91 82972 74529</a></dd></div>
       <div><dt>Email</dt><dd><a href="mailto:nch_narsapur@rediffmail.com">nch_narsapur@rediffmail.com</a></dd></div>
       <div><dt>Address</dt><dd>Roypet, Narsapur – 534 275<br>West Godavari District, Andhra Pradesh</dd></div>
@@ -634,5 +641,6 @@ dialog::backdrop{background:rgb(10 35 43/.72)}
   toTop.addEventListener('click', function () { window.scrollTo({ top: 0 }); });
 })();
 </script>
+<script src="https://nch-hub.web.app/booking.js" defer></script>
 </body>
 </html>

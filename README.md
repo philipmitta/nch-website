@@ -89,8 +89,11 @@ rebuild on every push. Publish directory: the repository root.
   the analytics script with a dummy that then gets baked into the bundle.
   After any re-import, confirm the tag still points at
   `googletagmanager.com`.
-- **Appointments** do not go to a server. The form opens WhatsApp with the
-  patient's details pre-filled, addressed to +91 82972 74529.
+- **Appointments** are booked online through the Hub. `booking.js`, loaded from
+  `nch-hub.web.app`, draws the form in `#gdhn-booking`; doctors, days and times
+  come from the Hub (Registry › Appointments › Setup), so nothing is edited here.
+  When online booking is closed or cannot be reached, the older form shows
+  instead: it opens WhatsApp with the details filled in, to +91 82972 74529.
 - **Donations** — the page lists the SBI account, the UPI ID, the 80G
   exemption, the MCA CSR registration (CSR00114660) and the Benevity listing.
   These are the kind of details worth double-checking after any edit.
